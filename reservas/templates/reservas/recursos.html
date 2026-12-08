@@ -1,0 +1,65 @@
+{% extends "reservas/base.html" %}
+
+{% block title %}Recursos | Sistema de Reservas{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>Cadastrar Recurso</h2>
+    <form method="post" class="grid">
+        {% csrf_token %}
+        <div>
+            <label for="{{ form.nome.id_for_label }}">Nome</label>
+            {{ form.nome }}
+            {{ form.nome.errors }}
+        </div>
+        <div>
+            <label for="{{ form.tipo.id_for_label }}">Tipo</label>
+            {{ form.tipo }}
+            {{ form.tipo.errors }}
+        </div>
+        <div>
+            <label for="{{ form.descricao.id_for_label }}">Descrição</label>
+            {{ form.descricao }}
+            {{ form.descricao.errors }}
+        </div>
+        <div>
+            <label>
+                {{ form.ativo }} Disponível
+            </label>
+        </div>
+        <div>
+            <button type="submit" class="btn-primary">Salvar Recurso</button>
+        </div>
+    </form>
+</div>
+
+<div class="card">
+    <h2>Recursos Cadastrados</h2>
+    {% if recursos %}
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Nome</th>
+                    <th>Tipo</th>
+                    <th>Descrição</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for rec in recursos %}
+                    <tr>
+                        <td>{{ rec.id }}</td>
+                        <td>{{ rec.nome }}</td>
+                        <td>{{ rec.get_tipo_display }}</td>
+                        <td>{{ rec.descricao|default:"—" }}</td>
+                        <td>{% if rec.ativo %}Disponível{% else %}Inativo{% endif %}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>Nenhum recurso cadastrado ainda.</p>
+    {% endif %}
+</div>
+{% endblock %}

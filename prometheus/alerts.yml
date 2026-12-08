@@ -1,0 +1,20 @@
+groups:
+  - name: reservas_alerts
+    rules:
+      - alert: ErrosAplicacaoDetectados
+        expr: increase(reservas_erros_aplicacao_total[5m]) >= 1
+        for: 10s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Erros detectados no Sistema de Reservas"
+          description: "A aplicação registrou {{ $value }} erro(s) nos últimos 5 minutos."
+
+      - alert: AplicacaoIndisponivel
+        expr: up{job="django-app"} == 0
+        for: 15s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Aplicação Django indisponível"
+          description: "O Prometheus não consegue coletar métricas da aplicação há mais de 15 segundos."

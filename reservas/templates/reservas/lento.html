@@ -1,0 +1,11 @@
+{% extends "reservas/base.html" %}
+
+{% block title %}Operação Lenta | Sistema de Reservas{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>Cenário de Lentidão Executado</h2>
+    <p>A resposta foi atrasada propositalmente por <strong>{{ duracao }} segundos</strong> para demonstrar o aumento de latência nas métricas do Prometheus e no dashboard do Grafana.</p>
+    <a class="btn btn-primary" href="{% url 'reservas:index' %}">Voltar para Reservas</a>
+</div>
+{% endblock %}

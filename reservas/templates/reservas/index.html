@@ -1,0 +1,103 @@
+{% extends "reservas/base.html" %}
+
+{% block title %}Reservas | Sistema de Reservas{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>Nova Reserva</h2>
+    {% if recursos_ativos == 0 %}
+        <p>Nenhum recurso ativo cadastrado. <a href="{% url 'reservas:recursos' %}">Cadastre um recurso primeiro</a>.</p>
+    {% else %}
+        {% if form.non_field_errors %}
+            {{ form.non_field_errors }}
+        {% endif %}
+        <form method="post" class="grid">
+            {% csrf_token %}
+            <div>
+                <label for="{{ form.recurso.id_for_label }}">Recurso</label>
+                {{ form.recurso }}
+                {{ form.recurso.errors }}
+            </div>
+            <div>
+                <label for="{{ form.responsavel.id_for_label }}">Responsável</label>
+                {{ form.responsavel }}
+                {{ form.responsavel.errors }}
+            </div>
+            <div>
+                <label for="{{ form.data.id_for_label }}">Data</label>
+                {{ form.data }}
+                {{ form.data.errors }}
+            </div>
+            <div>
+                <label for="{{ form.hora_inicio.id_for_label }}">Início</label>
+                {{ form.hora_inicio }}
+                {{ form.hora_inicio.errors }}
+            </div>
+            <div>
+                <label for="{{ form.hora_fim.id_for_label }}">Término</label>
+                {{ form.hora_fim }}
+                {{ form.hora_fim.errors }}
+            </div>
+            <div>
+                <button type="submit" class="btn-primary">Criar Reserva</button>
+            </div>
+        </form>
+    {% endif %}
+</div>
+
+<div class="card">
+    <h2>Reservas Realizadas</h2>
+    <div style="margin-bottom: 12px; display: flex; gap: 8px; flex-wrap: wrap;">
+        <a class="btn btn-sm {% if not status_filtro %}btn-primary{% else %}btn-secondary{% endif %}" href="{% url 'reservas:index' %}">Todas</a>
+        <a class="btn btn-sm {% if status_filtro == 'ATIVA' %}btn-primary{% else %}btn-secondary{% endif %}" href="?status=ATIVA">Ativas</a>
+        <a class="btn btn-sm {% if status_filtro == 'CONCLUIDA' %}btn-primary{% else %}btn-secondary{% endif %}" href="?status=CONCLUIDA">Concluídas</a>
+        <a class="btn btn-sm {% if status_filtro == 'CANCELADA' %}btn-primary{% else %}btn-secondary{% endif %}" href="?status=CANCELADA">Canceladas</a>
+    </div>
+
+    {% if reservas %}
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Recurso</th>
+                    <th>Responsável</th>
+                    <th>Data</th>
+                    <th>Horário</th>
+                    <th>Status</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for r in reservas %}
+                    <tr>
+                        <td>{{ r.id }}</td>
+                        <td>{{ r.recurso.nome }}</td>
+                        <td>{{ r.responsavel }}</td>
+                        <td>{{ r.data|date:"d/m/Y" }}</td>
+                        <td>{{ r.hora_inicio|time:"H:i" }} às {{ r.hora_fim|time:"H:i" }}</td>
+                        <td><span class="badge badge-{{ r.status }}">{{ r.get_status_display }}</span></td>
+                        <td>
+                            {% if r.status == "ATIVA" %}
+                                <div class="actions">
+                                    <form method="post" action="{% url 'reservas:finalizar' r.id %}">
+                                        {% csrf_token %}
+                                        <button type="submit" class="btn-success btn-sm">Finalizar</button>
+                                    </form>
+                                    <form method="post" action="{% url 'reservas:cancelar' r.id %}">
+                                        {% csrf_token %}
+                                        <button type="submit" class="btn-danger btn-sm">Cancelar</button>
+                                    </form>
+                                </div>
+                            {% else %}
+                                —
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>Nenhuma reserva encontrada.</p>
+    {% endif %}
+</div>
+{% endblock %}
