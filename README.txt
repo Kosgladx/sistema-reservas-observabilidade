@@ -1,6 +1,6 @@
 Repositório:	https://github.com/Kosgladx/sistema-reservas-observabilidade
 
-Video:		https://drive.google.com/file/d/1iQk9Md0G7nQpY1JC5G-A7WpSeyBynG85/view?usp=drive_link
+Video:		https://drive.google.com/file/d/1VGqmMwEsq-UwKKtApyD0s7zJR07W7mAY/view?usp=drive_link
 
 Requer Docker Desktop
 
